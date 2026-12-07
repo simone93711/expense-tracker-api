@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Spesa {
+  id          Int      @id @default(autoincrement())
+  descrizione String
+  importo     Float
+  categoria   String
+  data        DateTime @default(now())
+}

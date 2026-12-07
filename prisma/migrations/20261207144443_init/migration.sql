@@ -1,0 +1,8 @@
+-- CreateTable
+CREATE TABLE "Spesa" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "descrizione" TEXT NOT NULL,
+    "importo" REAL NOT NULL,
+    "categoria" TEXT NOT NULL,
+    "data" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
