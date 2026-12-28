@@ -1,11 +1,11 @@
 {
   "name": "expense-tracker-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST per la gestione delle spese personali, sviluppata con **Node.js**, **Express** e **Prisma ORM** su database **SQLite**.",
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-  "dev": "node --watch server.js"
+    "dev": "node --watch server.js"
   },
   "keywords": [],
   "author": "",
@@ -13,7 +13,17 @@
   "type": "module",
   "dependencies": {
     "@prisma/client": "^6.19.3",
-    "express": "^5.3.0",
+    "express": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simone93711/expense-tracker-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/simone93711/expense-tracker-api/issues"
+  },
+  "homepage": "https://github.com/simone93711/expense-tracker-api#readme",
+  "devDependencies": {
     "prisma": "^6.19.3"
   }
 }
