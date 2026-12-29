@@ -31,3 +31,9 @@ API REST per la gestione delle spese personali, sviluppata con **Node.js**, **Ex
    ```bash
    node --watch server.js
    ```
+## Funzionalità principali
+- Inserimento di nuove spese con validazione dei dati (`POST /expenses`)
+- Visualizzazione di tutte le spese con filtro opzionale per categoria tramite query string (`GET /expenses?category=...`)
+- Riepilogo contabile automatico con conteggio totale, somma degli importi e spesa media (`GET /expenses/riepilogo`)
+- Modifica parziale di una spesa esistente (`PATCH /expenses/:id`)
+- Eliminazione di una spesa tramite ID (`DELETE /expenses/:id`)
