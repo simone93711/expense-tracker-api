@@ -28,13 +28,21 @@ app.post("/expenses", async (req,res) => {
   }
 });
 
-app.get("/expenses", async (req,res) => {
-  try{
-    const tutteSpese = await prisma.expense.findMany();
-  return res.status(200).json({esito: "tutto ok", risultato: tutteSpese});
-  }
-  catch(err){
-    return res.status(500).json({esito: "problemi col server", motivo: err.message});
+app.get("/expenses", async (req, res) => {
+  try {
+    const { category, sort } = req.query;
+
+    const tutteSpese = await prisma.expense.findMany({
+      where: category ? { category: category } : undefined,
+      orderBy: {
+        amount: sort === "asc" ? "asc" : "desc"
+      }
+    });
+
+    return res.status(200).json({ esito: "tutto ok", risultato: tutteSpese });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ esito: "problemi col server", dettaglio: err.message });
   }
 });
 
